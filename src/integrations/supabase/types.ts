@@ -21,6 +21,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -47,6 +48,7 @@ export type Database = {
           user_id: string
           utr_number: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -81,6 +83,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -110,6 +113,7 @@ export type Database = {
           updated_at: string
           upi_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           max_withdrawal_amount?: number
@@ -162,6 +166,7 @@ export type Database = {
           updated_at: string
           vip_since: string | null
         }
+        ComputedFields: never
         Insert: {
           ads_watched_today?: number
           bank_account_no?: string | null
@@ -241,6 +246,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -269,6 +275,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -292,6 +299,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           coins?: number
@@ -329,6 +337,7 @@ export type Database = {
           user_email: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           coins_reserved?: number
@@ -392,7 +401,10 @@ export type Database = {
         Args: { milestone_in: number; uid_in: string }
         Returns: number
       }
-      cleanup_old_activity_logs: { Args: never; Returns: number }
+      cleanup_old_activity_logs: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       convert_coins: { Args: { uid_in: string }; Returns: number }
       create_goal: {
         Args: { target_in: number; title_in: string; uid_in: string }
